@@ -10,7 +10,7 @@ export const NotToken = () => {
     >
       <Box as='article'>
         <Stack mb={'2.375rem'}>
-          <Image src='/brand.svg' mb={'3.875rem'} />
+          <Image src='/brand.png' alt='Alcanza' w='200px' mb={'3.875rem'} />
           <Heading as={'h4'} mb={'1.125rem'}>
             Invalid Token
           </Heading>
