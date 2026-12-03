@@ -16,10 +16,12 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-FROM nginx:1.27-alpine AS production
+# Unprivileged variant: nginx runs as the `nginx` user (no root master
+# process) and listens on 8080, so the container needs no capabilities.
+FROM nginxinc/nginx-unprivileged:1.27-alpine AS production
 
 COPY --from=builder /usr/src/app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 80
+EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]

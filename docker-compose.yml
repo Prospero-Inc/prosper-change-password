@@ -8,8 +8,22 @@ services:
       dockerfile: Dockerfile
       args:
         - VITE_API_URL=${VITE_API_URL}
+    # Loopback only: Caddy on the host is the only client. A bare '5173:80'
+    # was reachable from the internet, since Docker's iptables rules run
+    # before UFW's.
     ports:
-      - '5173:80'
+      - '127.0.0.1:5173:8080'
+    # Hardening: no root capabilities, no privilege escalation (setuid),
+    # read-only filesystem (nginx-unprivileged keeps its pid and temp files
+    # in /tmp, in RAM) and a memory cap so it can't take the VPS down.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
     networks:
       - prospero
 
